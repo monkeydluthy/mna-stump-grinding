@@ -39,6 +39,12 @@ export const SERVICE_AREA_BY_COUNTY = [
       'Tarpon Springs',
     ],
   },
+  {
+    name: 'Hernando',
+    cities: [
+      'Brooksville',
+    ],
+  },
 ]
 
 /** Flat list in county order — footer / display */
