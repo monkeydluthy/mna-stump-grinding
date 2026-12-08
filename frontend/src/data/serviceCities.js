@@ -25,6 +25,7 @@ export const SERVICE_AREA_BY_COUNTY = [
       'Dade City',
       'New Port Richey',
       'Odessa',
+      'Brooksville',
     ],
   },
   {
