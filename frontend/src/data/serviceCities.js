@@ -15,6 +15,7 @@ export const SERVICE_AREA_BY_COUNTY = [
       'Gibsonton',
       'Apollo Beach',
       'Seffner',
+      'Valrico',
     ],
   },
   {
