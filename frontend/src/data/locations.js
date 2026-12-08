@@ -350,7 +350,7 @@ export const LOCATIONS = [
       { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
       { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
       { name: 'Thonotosassa', path: '/stump-grinding-thonotosassa-fl' },
-      { name: 'Lutz', path: '/stump-grinding-lutz-fl' },
+      { name: 'Valrico', path: '/stump-grinding-valrico-fl' },
     ],
   },
   {
@@ -481,7 +481,7 @@ export const LOCATIONS = [
     relatedCities: [
       { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
       { name: 'Riverview', path: '/stump-grinding-riverview-fl' },
-      { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
+      { name: 'Valrico', path: '/stump-grinding-valrico-fl' },
       { name: 'Thonotosassa', path: '/stump-grinding-thonotosassa-fl' },
     ],
   },
@@ -551,6 +551,74 @@ export const LOCATIONS = [
       { name: 'Wesley Chapel', path: '/stump-grinding-wesley-chapel-fl' },
       { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
       { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
+    ],
+  },
+  {
+    slug: 'stump-grinding-valrico-fl',
+    city: 'Valrico',
+    county: 'Hillsborough',
+    state: 'FL',
+    path: '/stump-grinding-valrico-fl',
+    title: 'Stump Grinding in Valrico, FL | M&A Stump Grinding',
+    h1: 'Stump Grinding in Valrico, FL',
+    description:
+      'Stump grinding and stump removal in Valrico, FL. Fully insured, free estimates, and cleanup included. Call, text, or request an estimate online.',
+    intro:
+      'M&A Stump Grinding grinds stumps for Valrico homeowners and businesses. We take the stump below ground level, clean up the site, and leave your yard ready for sod, landscaping, or the next project.',
+    /** Real Valrico jobs: portfolio_items rows tagged city = 'Valrico'; alt text is the stored alt_text */
+    photos: [
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796771368/mna-stump-portfolio/portfolio-1796771367956-e0b3xgk2n.webp',
+        alt: 'Stump grinding in Valrico, FL: wide stump with exposed roots near grinder in front yard',
+        width: 848,
+        height: 1131,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796770988/mna-stump-portfolio/portfolio-1796770988736-3itr5kg7p.webp',
+        alt: 'Stump grinding in Valrico, FL: whole stump with sawdust near grinder in front yard',
+        width: 848,
+        height: 1131,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796765424/mna-stump-portfolio/portfolio-1796765424551-2wzavwgpj.webp',
+        alt: 'Stump grinding in Valrico, FL',
+        width: 848,
+        height: 1131,
+      },
+    ],
+    /** Local detail written by DDS with Nick's go-ahead (Dec 8, 2026), on the Wesley Chapel pattern; rendered as H2 + paragraph between photos and FAQ */
+    sections: [
+      {
+        heading: 'Established neighborhoods east of Brandon',
+        body: 'Valrico is the unincorporated stretch of eastern Hillsborough County along State Road 60, between Brandon and Plant City. Bloomingdale, Buckhorn and Lithia Ridge are established neighborhoods, many with homes on larger lots and mature trees. A tree that has been growing there for decades leaves a stump to match.',
+      },
+      {
+        heading: 'Wide stumps with roots at the surface',
+        body: 'The stumps we see in Valrico front yards are often wide, with roots showing above the grass around them. We grind the stump below the surface and follow the roots that are lifting the lawn, so the spot is level enough to fill in and replant.',
+      },
+      {
+        heading: 'Gated and HOA communities',
+        body: 'River Hills is gated, and several other Valrico neighborhoods have an HOA. Tell us the gate code or the guard-house arrangement when you book. If your HOA wants the stump gone by a date, say so and we will work to it.',
+      },
+      {
+        heading: 'What happens to the wood chips',
+        body: "When the stump is ground, we spread the chips out neatly and fill the hole with what's left. If you'd rather not keep them, we can pick the chips up completely. We offer both.",
+      },
+    ],
+    /** Same shared FAQs as Tampa, with the city swapped in the cost question */
+    faqs: [
+      faqByQuestion('How do I get rid of a tree stump?'),
+      {
+        ...faqByQuestion('How much does stump grinding cost in Tampa?'),
+        question: 'How much does stump grinding cost in Valrico?',
+      },
+      faqByQuestion('How long does it take to grind a stump?'),
+    ],
+    relatedCities: [
+      { name: 'Brandon', path: '/stump-grinding-brandon-fl' },
+      { name: 'Riverview', path: '/stump-grinding-riverview-fl' },
+      { name: 'Thonotosassa', path: '/stump-grinding-thonotosassa-fl' },
+      { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
     ],
   },
 ]
