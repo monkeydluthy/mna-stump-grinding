@@ -220,7 +220,7 @@ export const LOCATIONS = [
     ],
     relatedCities: [
       { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
-      { name: 'Thonotosassa', path: '/stump-grinding-thonotosassa-fl' },
+      { name: 'Odessa', path: '/stump-grinding-odessa-fl' },
       { name: 'Brandon', path: '/stump-grinding-brandon-fl' },
       { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
     ],
@@ -416,7 +416,7 @@ export const LOCATIONS = [
     ],
     relatedCities: [
       { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
-      { name: 'Riverview', path: '/stump-grinding-riverview-fl' },
+      { name: 'Odessa', path: '/stump-grinding-odessa-fl' },
       { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
       { name: 'Lutz', path: '/stump-grinding-lutz-fl' },
     ],
@@ -483,6 +483,74 @@ export const LOCATIONS = [
       { name: 'Riverview', path: '/stump-grinding-riverview-fl' },
       { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
       { name: 'Thonotosassa', path: '/stump-grinding-thonotosassa-fl' },
+    ],
+  },
+  {
+    slug: 'stump-grinding-odessa-fl',
+    city: 'Odessa',
+    county: 'Pasco',
+    state: 'FL',
+    path: '/stump-grinding-odessa-fl',
+    title: 'Stump Grinding in Odessa, FL | M&A Stump Grinding',
+    h1: 'Stump Grinding in Odessa, FL',
+    description:
+      'Stump grinding and stump removal in Odessa, FL. Fully insured, free estimates, and cleanup included. Call, text, or request an estimate online.',
+    intro:
+      'M&A Stump Grinding grinds stumps for Odessa homeowners and businesses. We take the stump below ground level, clean up the site, and leave your yard ready for sod, landscaping, or the next project.',
+    /** Real Odessa jobs: portfolio_items rows tagged city = 'Odessa'; alt text is the stored alt_text */
+    photos: [
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796771255/mna-stump-portfolio/portfolio-1796771254873-tbyq9nu5g.webp',
+        alt: 'Stump grinding in Odessa, FL: large whole stump covered in sawdust with log nearby',
+        width: 848,
+        height: 1131,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796771251/mna-stump-portfolio/portfolio-1796771251575-e7xunnh1s.webp',
+        alt: 'Stump grinding in Odessa, FL: grinder machine facing whole stump in grassy yard',
+        width: 848,
+        height: 1130,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796700060/mna-stump-portfolio/portfolio-1796700060215-rzva3028v.webp',
+        alt: 'Stump grinder next to a freshly cut tree stump in a front yard in Odessa, FL',
+        width: 848,
+        height: 1131,
+      },
+    ],
+    /** Local detail written by DDS with Nick's go-ahead (Dec 8, 2026), on the Wesley Chapel pattern; rendered as H2 + paragraph between photos and FAQ */
+    sections: [
+      {
+        heading: 'Acreage, wooded lots and lake properties',
+        body: 'Odessa sits in Pasco County where State Road 54 meets the Suncoast Parkway, and a lot of it is still older ranch homes on an acre or more, wooded lots and homes on private lakes like Lake Ann. On these properties the stump is often well back from the driveway, across the grass or between other trees. Tell us where it is and how we can get to it, and we bring the machine that fits.',
+      },
+      {
+        heading: 'Starkey Ranch, Asturia and the newer communities',
+        body: 'Across State Road 54, Starkey Ranch, Asturia and Arbor Lakes are newer neighborhoods where most homes went up after 2000. The yards are tighter, so the stump is usually close to a sidewalk, a fence or the house. We grind it below the surface so sod or a new planting can go right over the spot.',
+      },
+      {
+        heading: 'Big oaks and what is left after',
+        body: 'Established oaks line a lot of Odessa streets. When one comes down, what is left is a wide stump, surface roots and often a few log sections still sitting in the yard. We grind the stump and the roots near the surface, and you can keep the chips as fill or have us pick them up.',
+      },
+      {
+        heading: 'Sandy ground and what we leave behind',
+        body: 'Pasco soil is sandy, which makes grinding straightforward but means the hole settles. We fill it with the grindings and tamp it down, and we tell you if it will want a second top-up before sod.',
+      },
+    ],
+    /** Same shared FAQs as Tampa, with the city swapped in the cost question */
+    faqs: [
+      faqByQuestion('How do I get rid of a tree stump?'),
+      {
+        ...faqByQuestion('How much does stump grinding cost in Tampa?'),
+        question: 'How much does stump grinding cost in Odessa?',
+      },
+      faqByQuestion('How long does it take to grind a stump?'),
+    ],
+    relatedCities: [
+      { name: 'Lutz', path: '/stump-grinding-lutz-fl' },
+      { name: 'Wesley Chapel', path: '/stump-grinding-wesley-chapel-fl' },
+      { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
+      { name: 'Temple Terrace', path: '/stump-grinding-temple-terrace-fl' },
     ],
   },
 ]
