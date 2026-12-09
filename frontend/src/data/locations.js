@@ -129,8 +129,18 @@ export const LOCATIONS = [
         height: 1536,
       },
     ],
-    /** Local detail from Nick; rendered as H2 + paragraph between photos and FAQ */
+    /** Local detail; rendered as H2 + paragraph between photos and FAQ. The first two
+        sections were written by DDS on Dec 9 2026 from public pages about Tampa's
+        neighborhoods (Nick's go-ahead on city pages, Dec 8); the rest are Nick's own lines. */
     sections: [
+      {
+        heading: 'Older Tampa neighborhoods and their oaks',
+        body: 'Seminole Heights is known for its restored bungalows and Craftsman homes, and neighborhoods like Hyde Park, Palma Ceia and Ballast Point are just as established, with streets canopied by mature oaks. When one of those trees comes down, the stump is wide and the roots run a long way. In an older yard it can sit close to a sidewalk, a driveway or a fence, so we look at how the machine gets in before we start.',
+      },
+      {
+        heading: 'New Tampa and gated communities',
+        body: "In New Tampa, communities like Tampa Palms and Hunter's Green are gated or run by an HOA. Tell us the gate code or the guard-house arrangement when you book. If your HOA wants the stump gone by a date, say so and we will work to it.",
+      },
       {
         heading: 'Stump grinding across Tampa',
         body: 'We grind stumps throughout Tampa, including Carrollwood, Temple Terrace and Odessa. Most of the stumps we see in the area are oak, with some palm trees and the occasional pine.',
