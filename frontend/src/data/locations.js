@@ -631,6 +631,74 @@ export const LOCATIONS = [
       { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
     ],
   },
+  {
+    slug: 'stump-grinding-brooksville-fl',
+    city: 'Brooksville',
+    county: 'Hernando',
+    state: 'FL',
+    path: '/stump-grinding-brooksville-fl',
+    title: 'Stump Grinding in Brooksville, FL | M&A Stump Grinding',
+    h1: 'Stump Grinding in Brooksville, FL',
+    description:
+      'Stump grinding and stump removal in Brooksville, FL. Fully insured, free estimates, and cleanup included. Call, text, or request an estimate online.',
+    intro:
+      'M&A Stump Grinding grinds stumps for Brooksville homeowners and businesses. We take the stump below ground level, clean up the site, and leave your yard ready for sod, landscaping, or the next project.',
+    /** Real Brooksville jobs: portfolio_items rows tagged city = 'Brooksville'; alt text is the stored alt_text */
+    photos: [
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796904026/mna-stump-portfolio/portfolio-1796904026716-g0enb8g3a.webp',
+        alt: 'Stump grinding in Brooksville, FL: grinder behind whole stump beside chain link fence near trees',
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796904023/mna-stump-portfolio/portfolio-1796904023805-5tkgtu7g9.webp',
+        alt: 'Stump grinding in Brooksville, FL: grinder facing flat stump and ground patch in front lawn',
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1796770824/mna-stump-portfolio/portfolio-1796770824666-t0qjp3trt.webp',
+        alt: 'Stump grinding in Brooksville, FL: grinder beside stump and bare ground patch near corner',
+        width: 1600,
+        height: 1200,
+      },
+    ],
+    /** Local detail from Nick; rendered as H2 + paragraph between photos and FAQ */
+    sections: [
+      {
+        heading: 'A county seat with room to grow',
+        body: 'Brooksville is the county seat of Hernando County, a residential and commercial community spread across 10.9 square miles. Lots here run from single family homes to manufactured homes, so many yards have a mix of open ground, mature trees, and room for new landscaping once old stumps are cleared.',
+      },
+      {
+        heading: 'From downtown blocks to acreage pockets',
+        body: 'Downtown Brooksville, centered on ZIP code 34601, is the historic and governmental heart of Hernando County. Subdivisions range from acreage-style pockets like Crowell Acres and Dogwood Estates to tighter lots, so some yards offer wide open space and others call for careful work around fences and close property lines.',
+      },
+      {
+        heading: 'Stumps cleared across Brooksville yards',
+        body: 'In Brooksville yards, the grinder has worked behind a whole stump beside a chain link fence, ground down a flat stump into a bare patch in a front lawn, and cleared a stump near a corner of the yard. Each time, the stump is ground below the surface so the spot can be filled in and replanted.',
+      },
+      {
+        heading: 'What happens to the wood chips',
+        body: "When the stump is ground, we spread the chips out neatly and fill the hole with what's left. If you'd rather not keep them, we can pick the chips up completely. We offer both.",
+      },
+    ],
+    /** Same shared FAQs as Tampa, with the city swapped in the cost question */
+    faqs: [
+      faqByQuestion('How do I get rid of a tree stump?'),
+      {
+        ...faqByQuestion('How much does stump grinding cost in Tampa?'),
+        question: 'How much does stump grinding cost in Brooksville?',
+      },
+      faqByQuestion('How long does it take to grind a stump?'),
+    ],
+    relatedCities: [
+      { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
+      { name: 'Valrico', path: '/stump-grinding-valrico-fl' },
+      { name: 'Odessa', path: '/stump-grinding-odessa-fl' },
+      { name: 'Brandon', path: '/stump-grinding-brandon-fl' },
+    ],
+  },
 ]
 
 export function getLocationBySlug(slug) {
