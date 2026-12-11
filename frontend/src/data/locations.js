@@ -668,11 +668,11 @@ export const LOCATIONS = [
     sections: [
       {
         heading: 'A county seat with room to grow',
-        body: 'Brooksville is the county seat of Hernando County, a residential-commercial community spread across 10.9 square miles. The market here includes 418 lots for sale alongside single family homes and manufactured homes, giving many yards a mix of open ground, mature trees, and room for new landscaping once old stumps are cleared.',
+        body: 'Brooksville is the county seat of Hernando County, a residential and commercial community spread across 10.9 square miles. Lots here run from single family homes to manufactured homes, so many yards have a mix of open ground, mature trees, and room for new landscaping once old stumps are cleared.',
       },
       {
         heading: 'From downtown blocks to acreage pockets',
-        body: 'Downtown Brooksville, centered on ZIP code 34601, is the historic and governmental heart of Hernando County, while Manecke Rd is known as a peaceful, family-friendly spot. Subdivisions range from acreage-style pockets like Crowell Acres and Dogwood Estates to tighter lots, meaning some yards offer wide open space and others call for careful work around fences and close property lines.',
+        body: 'Downtown Brooksville, centered on ZIP code 34601, is the historic and governmental heart of Hernando County. Subdivisions range from acreage-style pockets like Crowell Acres and Dogwood Estates to tighter lots, so some yards offer wide open space and others call for careful work around fences and close property lines.',
       },
       {
         heading: 'Stumps cleared across Brooksville yards',
