@@ -740,7 +740,7 @@ export const LOCATIONS = [
       },
       {
         heading: 'Named areas and tighter yard work',
-        body: 'Clearwater includes named areas such as Sand Key, Old Bay District, Coachman, Countryside, Northridge, Clearwater Beach, Island Estates, Downtown Clearwater, Morningside Estates, Greenbriar, Ambleside, Ashland Heights, Aspen Trail, Avondale, Bayside, Bayside Pointe, Beckett Lake Estates, and Bel-Keene. Working a yard in any of these areas can mean fences, gates, and paths to work around.',
+        body: 'Clearwater includes named areas such as Countryside, Morningside Estates, Island Estates, Coachman and Clearwater Beach. Working a yard in any of these areas can mean fences, gates, and paths to work around.',
       },
       {
         heading: 'Stumps ground out in local yards',
