@@ -699,6 +699,74 @@ export const LOCATIONS = [
       { name: 'Brandon', path: '/stump-grinding-brandon-fl' },
     ],
   },
+  {
+    slug: 'stump-grinding-clearwater-fl',
+    city: 'Clearwater',
+    county: 'Pinellas',
+    state: 'FL',
+    path: '/stump-grinding-clearwater-fl',
+    title: 'Stump Grinding in Clearwater, FL | M&A Stump Grinding',
+    h1: 'Stump Grinding in Clearwater, FL',
+    description:
+      'Stump grinding and stump removal in Clearwater, FL. Fully insured, free estimates, and cleanup included. Call, text, or request an estimate online.',
+    intro:
+      'M&A Stump Grinding grinds stumps for Clearwater homeowners and businesses. We take the stump below ground level, clean up the site, and leave your yard ready for sod, landscaping, or the next project.',
+    /** Real Clearwater jobs: portfolio_items rows tagged city = 'Clearwater'; alt text is the stored alt_text */
+    photos: [
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1797030926/mna-stump-portfolio/portfolio-1797030926491-hy5w9cmyv.webp',
+        alt: 'Stump grinding in Clearwater, FL: machine beside low stump along muddy fence line',
+        width: 1131,
+        height: 848,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1797030923/mna-stump-portfolio/portfolio-1797030923648-k0c12rldg.webp',
+        alt: 'Stump grinding in Clearwater, FL: grinder machine beside narrow stump near fence gate path',
+        width: 1131,
+        height: 848,
+      },
+      {
+        src: 'https://res.cloudinary.com/dsxjzbf2c/image/upload/v1797030919/mna-stump-portfolio/portfolio-1797030919686-aeh92r7de.webp',
+        alt: 'Stump grinding in Clearwater, FL: grinder wheel raised above whole stump near fence posts',
+        width: 1131,
+        height: 848,
+      },
+    ],
+    /** Local detail from Nick; rendered as H2 + paragraph between photos and FAQ */
+    sections: [
+      {
+        heading: "Clearwater's lots and setting",
+        body: 'Clearwater is the county seat of Pinellas County, sitting west of Tampa with the Gulf of Mexico to its west and Tampa Bay to the southeast. The city covers 39.2 square miles, with 25.6 square miles of land. Older sections like Harbor Oaks sit on a bluff overlooking Clearwater Harbor, where yards often hold mature trees and old stumps from past clearing.',
+      },
+      {
+        heading: 'Named areas and tighter yard work',
+        body: 'Clearwater includes named areas such as Countryside, Morningside Estates, Island Estates, Coachman and Clearwater Beach. Working a yard in any of these areas can mean fences, gates, and paths to work around.',
+      },
+      {
+        heading: 'Stumps ground out in local yards',
+        body: 'In recent jobs around Clearwater, the grinder wheel worked beside a low stump along a muddy fence line, in a narrow side path next to a small exposed stump, and above a whole stump near wooden fence posts. Once ground below the surface, each spot was left level and ready for the yard to be used again.',
+      },
+      {
+        heading: 'What happens to the wood chips',
+        body: "When the stump is ground, we spread the chips out neatly and fill the hole with what's left. If you'd rather not keep them, we can pick the chips up completely. We offer both.",
+      },
+    ],
+    /** Same shared FAQs as Tampa, with the city swapped in the cost question */
+    faqs: [
+      faqByQuestion('How do I get rid of a tree stump?'),
+      {
+        ...faqByQuestion('How much does stump grinding cost in Tampa?'),
+        question: 'How much does stump grinding cost in Clearwater?',
+      },
+      faqByQuestion('How long does it take to grind a stump?'),
+    ],
+    relatedCities: [
+      { name: 'Tampa', path: '/stump-grinding-tampa-fl' },
+      { name: 'Brooksville', path: '/stump-grinding-brooksville-fl' },
+      { name: 'Valrico', path: '/stump-grinding-valrico-fl' },
+      { name: 'Odessa', path: '/stump-grinding-odessa-fl' },
+    ],
+  },
 ]
 
 export function getLocationBySlug(slug) {
