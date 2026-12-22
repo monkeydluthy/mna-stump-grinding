@@ -13,6 +13,16 @@ import {
   LOCATIONS,
   buildLocationFaqSchema,
 } from './src/data/locations.js'
+import {
+  BLOG_SEO,
+  POSTS,
+  buildArticleSchema,
+  checkPosts,
+  formatPostDate,
+  postPath,
+  postTitle,
+  sortedPosts,
+} from './src/data/posts.js'
 
 const SITE_URL = 'https://mnastumpgrinding.com'
 
@@ -184,6 +194,109 @@ function portfolioPagePlugin() {
 }
 
 /**
+ * Emits blog.html (the list) and blog/<slug>.html (one per post) from src/data/posts.js,
+ * so view-source carries each page's own title, canonical, H1, the whole text and, on a
+ * post, BlogPosting JSON-LD (the SPA hydrates over it, as on a location page).
+ * No posts: nothing is emitted and the site has no blog. A malformed post, or a post or
+ * the list missing from public/sitemap.xml, fails the build.
+ */
+function blogPagesPlugin() {
+  return {
+    name: 'blog-pages-html',
+    buildStart() {
+      checkPosts()
+      if (!POSTS.length) return
+      const sitemap = fs.readFileSync(path.resolve(__dirname, 'public/sitemap.xml'), 'utf8')
+      for (const pagePath of [BLOG_SEO.path, ...POSTS.map(postPath)]) {
+        if (!sitemap.includes(`<loc>${SITE_URL}${pagePath}</loc>`)) {
+          throw new Error(`public/sitemap.xml has no <loc> for ${SITE_URL}${pagePath}`)
+        }
+      }
+    },
+    closeBundle() {
+      if (!POSTS.length) return
+      const distDir = path.resolve(__dirname, 'dist')
+      const indexPath = path.join(distDir, 'index.html')
+      if (!fs.existsSync(indexPath)) return
+      const baseHtml = fs.readFileSync(indexPath, 'utf8')
+
+      const shell = ({ title, description, pagePath, body, jsonLd }) => {
+        let html = baseHtml
+          .replace(/<title>[^<]*<\/title>/, `<title>${escHtml(title)}</title>`)
+          .replace(
+            /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+            `<meta name="description" content="${escAttr(description)}" />`
+          )
+          .replace(
+            /<link rel="canonical" href="[^"]*"\s*\/>/,
+            `<link rel="canonical" href="${SITE_URL}${pagePath}" />`
+          )
+          .replace(
+            /<!-- Stable LCP hero:[\s\S]*?<section id="critical-hero"[\s\S]*?<\/section>/,
+            '<!-- critical-hero omitted on blog page -->'
+          )
+          // The homepage FAQPage is not on a blog page
+          .replace(
+            /<script type="application\/ld\+json">\s*\{(?:(?!<\/script>)[\s\S])*?"@type"\s*:\s*"FAQPage"[\s\S]*?<\/script>\s*/,
+            ''
+          )
+          .replace(/<div id="root"><\/div>/, `<div id="root">${body}\n    </div>`)
+        if (jsonLd) {
+          const script = `<script id="blog-article-jsonld" type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n    </script>`
+          html = html.replace(/(<\/script>\s*\n)(\s*<link rel="icon")/, `$1    ${script}\n$2`)
+        }
+        return withShareTags(html, { title, description, path: pagePath })
+      }
+
+      const posts = sortedPosts()
+      const listBody = `
+    <div id="blog-crawl-content">
+      <section class="blog-hero"><div class="container blog-hero__inner"><h1>${escHtml(BLOG_SEO.h1)}</h1><p>${escHtml(BLOG_SEO.description)}</p></div></section>
+      <section class="blog-list"><div class="container blog-list__inner">${posts
+        .map(
+          (post) =>
+            `<article class="blog-card"><p class="blog-card__date"><time datetime="${post.date}">${formatPostDate(post.date)}</time></p><h2><a href="${postPath(post)}">${escHtml(post.title)}</a></h2><p>${escHtml(post.description)}</p></article>`
+        )
+        .join('')}</div></section>
+      <p><a href="/">M&amp;A Stump Grinding home</a> · <a href="/portfolio">Portfolio</a></p>
+    </div>`
+      fs.writeFileSync(
+        path.join(distDir, 'blog.html'),
+        shell({ title: BLOG_SEO.title, description: BLOG_SEO.description, pagePath: BLOG_SEO.path, body: listBody }),
+        'utf8'
+      )
+
+      fs.mkdirSync(path.join(distDir, 'blog'), { recursive: true })
+      for (const post of posts) {
+        const body = `
+    <div id="blog-crawl-content">
+      <section class="blog-hero"><div class="container blog-hero__inner"><p class="blog-hero__crumb"><a href="${BLOG_SEO.path}">Blog</a> · <time datetime="${post.date}">${formatPostDate(post.date)}</time></p><h1>${escHtml(post.title)}</h1><p>${escHtml(post.intro)}</p></div></section>
+      <article class="blog-post"><div class="container blog-post__inner">${post.sections
+        .map(
+          (section) =>
+            `<section><h2>${escHtml(section.heading)}</h2>${section.body.map((p) => `<p>${escHtml(p)}</p>`).join('')}</section>`
+        )
+        .join('')}</div></article>
+      <p><a href="${BLOG_SEO.path}">All articles</a> · <a href="/">M&amp;A Stump Grinding home</a></p>
+    </div>`
+        // blog/<slug>.html (not blog/<slug>/index.html) so Netlify serves /blog/<slug> with no 301
+        fs.writeFileSync(
+          path.join(distDir, 'blog', `${post.slug}.html`),
+          shell({
+            title: postTitle(post),
+            description: post.description,
+            pagePath: postPath(post),
+            body,
+            jsonLd: buildArticleSchema(post),
+          }),
+          'utf8'
+        )
+      }
+    },
+  }
+}
+
+/**
  * Applies src/data/titles.json (the DDS SEO pod's title/description overrides, one
  * entry per page path) to the emitted shells, last: "/" -> index.html, "/portfolio" ->
  * portfolio.html, "/stump-grinding-<city>-fl" -> <slug>.html. Only the title, the meta
@@ -231,7 +344,7 @@ function titleOverridesPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), structuredDataJsonLdPlugin(), locationPagesPlugin(), portfolioPagePlugin(), titleOverridesPlugin()],
+  plugins: [react(), structuredDataJsonLdPlugin(), locationPagesPlugin(), portfolioPagePlugin(), blogPagesPlugin(), titleOverridesPlugin()],
   server: {
     port: 3000,
     proxy: {

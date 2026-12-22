@@ -4,7 +4,10 @@ import { createPortal } from 'react-dom'
 import Home from './pages/Home'
 import PortfolioPage from './pages/PortfolioPage'
 import LocationPage from './pages/LocationPage'
+import BlogIndexPage from './pages/BlogIndexPage'
+import BlogPostPage from './pages/BlogPostPage'
 import { LOCATIONS } from './data/locations'
+import { BLOG_SEO, POSTS } from './data/posts'
 import Login from './pages/Login'
 import Admin from './components/Admin'
 import NotFound from './pages/NotFound'
@@ -57,6 +60,11 @@ function App() {
               element={<LocationPage citySlug={loc.slug} />}
             />
           ))}
+          {/* No posts, no blog: the routes exist only once posts.js has an entry */}
+          {POSTS.length > 0 && <Route path={BLOG_SEO.path} element={<BlogIndexPage />} />}
+          {POSTS.length > 0 && (
+            <Route path={`${BLOG_SEO.path}/:slug`} element={<BlogPostPage />} />
+          )}
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
