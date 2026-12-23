@@ -21,7 +21,52 @@
 
 import { BUSINESS } from './business.js'
 
-export const POSTS = []
+export const POSTS = [
+  {
+    "slug": "stump-grinding-vs-stump-removal",
+    "title": "Stump Grinding vs. Stump Removal: What's the Difference?",
+    "description": "Stump grinding and stump removal are two different jobs. Here is how each one works, what it leaves in your yard, and which one most homeowners choose.",
+    "date": "2026-12-22",
+    "intro": "\"Stump removal\" and \"stump grinding\" get used as if they mean the same thing. They are two different ways to get rid of a stump, and the one you pick changes what your yard looks like when the job is done.",
+    "sections": [
+      {
+        "heading": "What stump grinding is",
+        "body": [
+          "A stump grinder shreds the stump below ground level, so there is nothing left to trip over. We typically grind 6 to 12 inches below ground level, which is enough for grass, sod, or most landscaping.",
+          "Grinding also breaks down the major surface roots in the grinding area. Most stumps take about 30 minutes to an hour. Larger stumps take longer."
+        ]
+      },
+      {
+        "heading": "What full stump removal is",
+        "body": [
+          "Full stump removal digs out the entire root ball. It takes everything, but it is far more disruptive to your yard than grinding.",
+          "That is why grinding is the most common fix, and why most homeowners choose it."
+        ]
+      },
+      {
+        "heading": "What is left when the grinding is done",
+        "body": [
+          "Wood chips. They can be used as mulch or backfill. When the stump is ground, we spread the chips out neatly and fill the hole with what is left. If you would rather not keep them, we can pick the chips up completely.",
+          "We rake the site when we are done. Tell us which you prefer when you book."
+        ]
+      },
+      {
+        "heading": "When to ask for more than a standard grind",
+        "body": [
+          "If you are planting a tree in the same spot, or need a deeper grind for a specific project, tell us when you request a quote and we will plan for it.",
+          "A stump next to a fence, driveway, sidewalk or foundation can be ground in most cases. Our grinder is compact enough to reach tight spots, and we walk the site with you first and explain what we can safely grind."
+        ]
+      },
+      {
+        "heading": "What decides the price",
+        "body": [
+          "It depends on the stump's diameter, how much root flare there is, how easily the machine can reach it, and how many stumps you have. We handle stumps of all sizes, from small ornamental trees to large oaks and palms.",
+          "Estimates are free. Call or send a photo and we will quote you. M&A Stump Grinding is fully insured and serves Tampa, Thonotosassa, Brandon, Wesley Chapel, Lutz, Riverview and the surrounding communities."
+        ]
+      }
+    ]
+  },
+]
 
 export const BLOG_SEO = {
   path: '/blog',
