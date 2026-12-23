@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { BLOG_SEO, POSTS } from '../data/posts'
 import { BUSINESS } from '../data/business'
 import { trackEvent } from '../utils/analytics'
 
@@ -114,6 +115,21 @@ const Header = () => {
             >
               Portfolio
             </Link>
+            {POSTS.length > 0 && (
+            <Link 
+              to={BLOG_SEO.path} 
+              style={{ 
+                textDecoration: 'none', 
+                color: 'var(--text-dark)',
+                fontWeight: 500,
+                transition: 'color 0.3s'
+              }}
+              onMouseEnter={(e) => e.target.style.color = 'var(--primary-color)'}
+              onMouseLeave={(e) => e.target.style.color = 'var(--text-dark)'}
+            >
+              Blog
+            </Link>
+            )}
             <a 
               href={BUSINESS.facebookUrl}
               target="_blank"
@@ -336,6 +352,36 @@ const Header = () => {
             >
               Portfolio
             </Link>
+            {POSTS.length > 0 && (
+            <Link 
+              to={BLOG_SEO.path} 
+              onClick={closeMobileMenu}
+              style={{
+                background: 'var(--primary-color)',
+                padding: '20px 40px',
+                borderRadius: '12px',
+                textDecoration: 'none',
+                color: 'var(--white)',
+                fontSize: '1.2rem',
+                fontWeight: 600,
+                width: '100%',
+                maxWidth: '300px',
+                textAlign: 'center',
+                transition: 'all 0.3s',
+                border: 'none'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'var(--secondary-color)'
+                e.currentTarget.style.transform = 'translateY(-2px)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'var(--primary-color)'
+                e.currentTarget.style.transform = 'translateY(0)'
+              }}
+            >
+              Blog
+            </Link>
+            )}
             <a 
               href={BUSINESS.facebookUrl}
               target="_blank"
