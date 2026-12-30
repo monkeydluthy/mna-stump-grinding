@@ -23,6 +23,47 @@ import { BUSINESS } from './business.js'
 
 export const POSTS = [
   {
+    "slug": "getting-your-yard-ready-before-we-grind-your-stump",
+    "title": "Getting your yard ready before we grind your stump",
+    "description": "Here's what to clear, how wide our equipment needs, and how we handle sprinklers and buried lines before stump grinding day.",
+    "date": "2026-12-30",
+    "intro": "Getting ready for stump grinding doesn't take much on your end. A little clearing around the stump and a quick heads-up about sprinklers helps the job go smoothly. Here's what we ask homeowners to check before we arrive, plus how we handle gates, sprinkler lines, and anything buried near the stump.",
+    "sections": [
+      {
+        "heading": "Clear the area around the stump",
+        "body": [
+          "Before we show up, walk around the stump and clear away any bricks or concrete nearby. Loose pavers, edging, or decorative stone near the base can get in the way of the grinder, so moving those ahead of time helps us get started right away.",
+          "We also ask that you let us know if any sprinkler lines or sprinkler heads run near the stump. Even if you're not sure exactly where they run, a general idea helps us plan the job."
+        ]
+      },
+      {
+        "heading": "Gate width isn't usually a problem",
+        "body": [
+          "A lot of homeowners worry their backyard gate is too narrow for stump grinding equipment. The stump grinder we run can fit through any 36-inch gate, which is usually about the standard smallest gate size into anybody's backyard. So in most cases, access isn't something you need to plan around."
+        ]
+      },
+      {
+        "heading": "What happens if we hit a sprinkler line",
+        "body": [
+          "Sprinkler lines near a stump are common, and grinding can sometimes catch one. Most of the time, if we hit a sprinkler line, we'll just fix it. That's why letting us know where your lines run ahead of time is helpful, but it's not something that should hold up the job."
+        ]
+      },
+      {
+        "heading": "Checking for buried pipes and cables",
+        "body": [
+          "Before grinding near anything that might be buried, we check where the main water runs into the house, which usually tells us where the utilities run too. If the stump sits anywhere close to that path, we'll call 811 and have the yard marked first. Once that's done, we grind accordingly, working around whatever gets marked out."
+        ]
+      },
+      {
+        "heading": "Get a free estimate",
+        "body": [
+          "Estimates are free. Call or send a photo and we will quote you. M&A Stump Grinding is fully insured and serves Tampa, Thonotosassa, Brandon, Wesley Chapel, Lutz, Riverview and the surrounding communities."
+        ]
+      }
+    ]
+  },
+
+  {
     "slug": "stump-grinding-vs-stump-removal",
     "title": "Stump Grinding vs. Stump Removal: What's the Difference?",
     "description": "Stump grinding and stump removal are two different jobs. Here is how each one works, what it leaves in your yard, and which one most homeowners choose.",
